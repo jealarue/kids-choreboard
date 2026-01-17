@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+.venv/
+venv/
+.voice-venv/
+kids-voice-venv/
+voice/venv
+
+# Env files (real)
+.env
+*.env
+
+# Service envs (real)
+systemd/*.env
+*.service.d/*.conf
+
+# Secrets / keys
+*.ppn
+*.key
+*.pem
+
+# Audio artifacts
+*.wav
+
+# Runtime data
+data/
+tokens.json
+mqtt/**/data/
+mqtt/**/log/
+
+# Models / large
+voice/models/
+archive/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

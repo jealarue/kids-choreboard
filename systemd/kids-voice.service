@@ -1,0 +1,18 @@
+[Unit]
+Description=Kids Choreboard Voice Assistant
+After=pipewire.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/kids-choreboard-repo/voice
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=%h/.config/kids-voice.env
+ExecStart=%h/kids-voice-venv/bin/python -u %h/kids-choreboard-repo/voice/voice_tokens.py
+Restart=on-failure
+RestartSec=10
+CPUQuota=25%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

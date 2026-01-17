@@ -1,0 +1,32 @@
+services:
+  kids-mqtt:
+    image: eclipse-mosquitto:2
+    container_name: kids-mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mqtt/mosquitto/config:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    restart: unless-stopped
+
+  kids-backend:
+    build: ./backend
+    container_name: kids-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./kiosk:/kids-choreboard/kiosk:ro
+      - ./data:/data
+    environment:
+      MQTT_BROKER: kids-mqtt
+      MQTT_PORT: "1883"
+      MQTT_PREFIX: home/kids_choreboard
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      - kids-mqtt
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:

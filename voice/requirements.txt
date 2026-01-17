@@ -1,0 +1,7 @@
+openai-whisper
+pvporcupine
+sounddevice
+soundfile
+numpy>=1.24,<2.4
+paho-mqtt
+
