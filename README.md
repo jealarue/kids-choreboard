@@ -7,7 +7,6 @@ Components:
 - mosquitto config
 
 ## Repo does not include secrets or wake-word models
-Do not commit:
 - PICOVOICE_ACCESS_KEY
 - any `.ppn` file
 
